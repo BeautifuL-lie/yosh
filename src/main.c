@@ -1,8 +1,12 @@
+#define _GNU_SOURCE
+
 #include "type.h"
 #include "tokenizer.h"
 #include "exec.h"
 
+#include <errno.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -10,9 +14,17 @@
 #define DEBUG_LOG(fmt, ...) \
     fprintf(stderr, fmt, ##__VA_ARGS__);
 
-int get_input(char *buf) {
-    if (fgets(buf, BUFFER_SIZE, stdin) == NULL) return -1;
-    return 0;
+static char *get_input(void) {
+    char *buf = NULL;
+    size_t len = 0;
+    ssize_t nread = getline(&buf, &len, stdin);
+        
+    if (nread == -1) {
+        free(buf);
+        return NULL;
+    }
+
+    return buf;
 }
 
 const char *get_token_type(TokenType type) {
@@ -28,21 +40,24 @@ const char *get_token_type(TokenType type) {
     }
 }
 
-int main() {
-    char buf[BUFFER_SIZE];
-    
+int main(void) {
     while (1) {
         printf("> ");
         fflush(stdout);
         
-        if (get_input(buf) == -1) return 0;
-        buf[strcspn(buf, "\n")] = '\0';
+        char *buf = get_input();
+        if (buf == NULL) {
+            if (errno != ENOMEM) return 0;
+            perror("memory allocation");
+            return 1;
+        }
 
         #ifdef DEBUG
         DEBUG_LOG("[DEBUG] input is %s\n", buf);
         #endif
 
         TokenList tokens = tokenize(buf);
+        free(buf);
 
         #ifdef DEBUG
         size_t count = tokens._count;

@@ -50,28 +50,45 @@ TokenList tokenize(char *str) {
                     isRunning = false;
                 }
             } else if (state == DOUBLE_QUOTE) {
-                buf[len++] = c;
-            }
-            continue;
-        } else if (c == '"') {
-            if (state == NORMAL) {
-                state = DOUBLE_QUOTE;
-            } else if (state == DOUBLE_QUOTE) {
-                emit_token(&tokens, DQ_WORD, buf, len);
-                len = 0;
+                if (!isRunning) {
+                    emit_token(&tokens, DQ_WORD, buf, len);
+                    len = 0;
+                }
                 state = NORMAL;
-                isRunning = false;
             }
+        } else if (c == '"') {
+            if (state == DOUBLE_QUOTE && len == 0) {
+                buf[0] = '\0';
+                emit_token(&tokens, DQ_WORD, buf, len);
+            }
+
+            state = DOUBLE_QUOTE;
+            isRunning = false;
             continue;
+        } else {
+            isRunning = true;
         }
 
-        buf[len++] = c;
-        isRunning = true;        
+        if (isRunning) {
+            buf[len++] = c;
+        }
     }
 
     // Buffer Leftover
-    if (isRunning && len > 0) {
-        emit_token(&tokens, WORD, buf, len);
+    if (len > 0) {
+        TokenType type;
+        switch(state) {
+            case NORMAL:
+                type = WORD;
+                break;
+            case DOUBLE_QUOTE:
+                type = DQ_WORD;
+                break;
+            case SINGLE_QUOTE:
+                type = SQ_WORD;
+                break;
+        }
+        emit_token(&tokens, type, buf, len);
     }
     
     return tokens;    

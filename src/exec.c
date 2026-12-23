@@ -12,7 +12,7 @@ int run(TokenList *tokens) {
     size_t count = tokens->_count;
 
     for (size_t i = 0; i < count; i++) {
-        argv[i] = tokens->_list[i]._lexeme;
+        argv[i] = tokens->_list[i].lexeme;
     }
     argv[count] = NULL;
 

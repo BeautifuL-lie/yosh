@@ -54,15 +54,15 @@ int main() {
         DEBUG_LOG("[DEBUG] token list: \n");
         for (size_t i = 0; i < count; i++) {
             Token cur = tokens._list[i];
-            const char *type = get_token_type(cur._type);
-            const char *lexeme = cur._lexeme;
+            const char *type = get_token_type(cur.type);
+            const char *lexeme = cur.lexeme;
             DEBUG_LOG("[DEBUG]\t %zu) %s %s\n", i + 1, type, lexeme);
         }
         #endif
 
         int status = run(&tokens);        
         if (status == -1) {
-            perror("josh");
+            perror("yosh");
         }
     }
 

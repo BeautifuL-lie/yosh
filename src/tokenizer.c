@@ -20,9 +20,9 @@ static void emit_token(TokenList *tokens,
                 size_t len)
 {
     size_t i = tokens->_count;
-    tokens->_list[i]._type = type;
-    memcpy(tokens->_list[i]._lexeme, buf, len);
-    tokens->_list[i]._lexeme[len] = '\0';    
+    tokens->_list[i].type = type;
+    memcpy(tokens->_list[i].lexeme, buf, len);
+    tokens->_list[i].lexeme[len] = '\0';    
     tokens->_count++;
 }
 

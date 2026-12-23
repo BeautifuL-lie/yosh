@@ -23,6 +23,7 @@ static char *get_input(void) {
         free(buf);
         return NULL;
     }
+    buf[strcspn(buf, "\n")] = '\0';
 
     return buf;
 }

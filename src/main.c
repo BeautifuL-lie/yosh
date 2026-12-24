@@ -59,6 +59,7 @@ int main(void) {
 
         TokenList tokens = tokenize(buf);
         free(buf);
+        buf = NULL;
 
         #ifdef DEBUG
         size_t count = tokens.count;

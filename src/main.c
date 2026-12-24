@@ -61,7 +61,7 @@ int main(void) {
         free(buf);
 
         #ifdef DEBUG
-        size_t count = tokens._count;
+        size_t count = tokens.count;
         if (count == 0) {
             DEBUG_LOG("[DEBUG] no tokens\n");
             continue;
@@ -69,7 +69,7 @@ int main(void) {
 
         DEBUG_LOG("[DEBUG] token list: \n");
         for (size_t i = 0; i < count; i++) {
-            Token cur = tokens._list[i];
+            Token cur = tokens.list[i];
             const char *type = get_token_type(cur.type);
             const char *lexeme = cur.lexeme;
             DEBUG_LOG("[DEBUG]\t %zu) %s %s\n", i + 1, type, lexeme);

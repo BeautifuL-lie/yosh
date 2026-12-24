@@ -14,6 +14,6 @@ typedef struct {
 } Token;
 
 typedef struct {
-    size_t _count;
-    Token _list[1024];    
+    size_t count;
+    Token list[1024];    
 } TokenList;

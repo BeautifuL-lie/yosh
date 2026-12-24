@@ -19,11 +19,11 @@ static void emit_token(TokenList *tokens,
                 char *buf,
                 size_t len)
 {
-    size_t i = tokens->_count;
-    tokens->_list[i].type = type;
-    memcpy(tokens->_list[i].lexeme, buf, len);
-    tokens->_list[i].lexeme[len] = '\0';    
-    tokens->_count++;
+    size_t i = tokens->count;
+    tokens->list[i].type = type;
+    memcpy(tokens->list[i].lexeme, buf, len);
+    tokens->list[i].lexeme[len] = '\0';    
+    tokens->count++;
 }
 
 TokenList tokenize(char *str) {

@@ -9,10 +9,10 @@
 
 int run(TokenList *tokens) {
     char *argv[1024];
-    size_t count = tokens->_count;
+    size_t count = tokens->count;
 
     for (size_t i = 0; i < count; i++) {
-        argv[i] = tokens->_list[i].lexeme;
+        argv[i] = tokens->list[i].lexeme;
     }
     argv[count] = NULL;
 

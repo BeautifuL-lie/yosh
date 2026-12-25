@@ -10,7 +10,7 @@ typedef enum {
 
 typedef struct {
      TokenType type;
-     char lexeme[1024];  
+     char *lexeme;  
 } Token;
 
 typedef struct {

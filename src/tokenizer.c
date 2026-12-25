@@ -2,6 +2,7 @@
 
 #include "type.h"
 
+#include <stdlib.h>
 #include <ctype.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -21,6 +22,13 @@ static void emit_token(TokenList *tokens,
 {
     size_t i = tokens->count;
     tokens->list[i].type = type;
+    tokens->list[i].lexeme = malloc(len);
+
+    if (tokens->list[i].lexeme == NULL) {
+        memcpy(tokens->list[i].lexeme, "\n", 1);
+        perror("memmory allocation");
+    }
+
     memcpy(tokens->list[i].lexeme, buf, len);
     tokens->list[i].lexeme[len] = '\0';    
     tokens->count++;

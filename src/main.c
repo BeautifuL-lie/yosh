@@ -61,8 +61,9 @@ int main(void) {
         free(buf);
         buf = NULL;
 
-        #ifdef DEBUG
         size_t count = tokens.count;
+
+        #ifdef DEBUG
         if (count == 0) {
             DEBUG_LOG("[DEBUG] no tokens\n");
             continue;
@@ -81,6 +82,10 @@ int main(void) {
         if (status == -1) {
             perror("yosh");
         }
+
+        for (size_t i = 0; i < count; i++) {{
+            free(tokens.list[i].lexeme);
+        }}
     }
 
     return 0;

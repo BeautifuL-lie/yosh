@@ -11,6 +11,10 @@ int run(TokenList *tokens) {
     char *argv[1024];
     size_t count = tokens->count;
 
+    if (count == 0) {
+        return 0;
+    }
+
     for (size_t i = 0; i < count; i++) {
         argv[i] = tokens->list[i].lexeme;
     }

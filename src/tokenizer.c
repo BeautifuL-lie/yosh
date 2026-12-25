@@ -27,10 +27,10 @@ static void emit_token(TokenList *tokens,
     if (tokens->list[i].lexeme == NULL) {
         memcpy(tokens->list[i].lexeme, "\0", 1);
         perror("memmory allocation");
+    } else {
+        memcpy(tokens->list[i].lexeme, buf, len);
+        tokens->list[i].lexeme[len] = '\0';    
     }
-
-    memcpy(tokens->list[i].lexeme, buf, len);
-    tokens->list[i].lexeme[len] = '\0';    
     tokens->count++;
 }
 

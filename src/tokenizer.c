@@ -25,7 +25,7 @@ static void emit_token(TokenList *tokens,
     tokens->list[i].lexeme = malloc(len);
 
     if (tokens->list[i].lexeme == NULL) {
-        memcpy(tokens->list[i].lexeme, "\n", 1);
+        memcpy(tokens->list[i].lexeme, "\0", 1);
         perror("memmory allocation");
     }
 

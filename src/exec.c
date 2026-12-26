@@ -2,6 +2,7 @@
 
 #include "type.h"
 
+#include <errno.h>
 #include <stdio.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -36,8 +37,19 @@ int run(TokenList *tokens) {
 
     if (pid == 0) {
         execvp(argv[0], argv);
-        perror("command not found");
-        _exit(127);
+
+        if (errno == ENOENT) {
+            fprintf(stderr, "yosh: %s: command not found\n", argv[0]);
+            _exit(127);
+        }
+
+        if (errno == EACCES) {
+            fprintf(stderr, "yosh: %s: permission denied\n", argv[0]);
+            _exit(126);
+        }
+
+        perror("yosh");
+        _exit(126);
     }
 
     wait(NULL);

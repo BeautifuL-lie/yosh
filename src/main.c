@@ -20,6 +20,11 @@ static char *get_input(void) {
         
     if (nread == -1) {
         free(buf);
+
+        if (feof(stdin)) {
+            exit(0);
+        }
+        
         return NULL;
     }
     buf[strcspn(buf, "\n")] = '\0';
@@ -47,8 +52,7 @@ int main(void) {
         
         char *buf = get_input();
         if (buf == NULL) {
-            if (errno != ENOMEM) return 0;
-            perror("memory allocation");
+            perror("yosh");
             return 1;
         }
 

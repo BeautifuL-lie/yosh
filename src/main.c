@@ -86,6 +86,7 @@ int main(void) {
         for (size_t i = 0; i < count; i++) {{
             free(tokens.list[i].lexeme);
         }}
+        free(tokens.list);
     }
 
     return 0;

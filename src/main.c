@@ -10,7 +10,6 @@
 #include <stdio.h>
 #include <string.h>
 
-#define BUFFER_SIZE 1024
 #define DEBUG_LOG(fmt, ...) \
     fprintf(stderr, fmt, ##__VA_ARGS__);
 

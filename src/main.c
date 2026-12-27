@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 #define DEBUG_LOG(fmt, ...) \
     fprintf(stderr, fmt, ##__VA_ARGS__);
@@ -45,11 +46,23 @@ const char *get_token_type(TokenType type) {
     }
 }
 
+static void print_prompt(void) {
+    char *cwd = getcwd(NULL, 0);
+
+    if (cwd == NULL) {
+        fprintf(stderr, "can't get current working directory\n");
+    }
+
+    printf("%s\n", cwd);
+    printf("~> ");
+    fflush(stdout);
+    free(cwd);
+    cwd = NULL;
+}
+
 int main(void) {
     while (1) {
-        printf("> ");
-        fflush(stdout);
-        
+        print_prompt();
         char *buf = get_input();
         if (buf == NULL) {
             perror("yosh");

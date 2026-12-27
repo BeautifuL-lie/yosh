@@ -12,6 +12,7 @@
 #define DEBUG_LOG(fmt, ...) \
     fprintf(stderr, fmt, ##__VA_ARGS__);
 
+__attribute__((warn_unused_result))
 static char *get_input(void) {
     char *buf = NULL;
     size_t len = 0;

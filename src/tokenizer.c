@@ -104,15 +104,15 @@ TokenList tokenize(char *str) {
     if (len > 0) {
         TokenType type;
         switch(state) {
-            case NORMAL:
-                type = WORD;
-                break;
-            case DOUBLE_QUOTE:
-                type = DQ_WORD;
-                break;
-            case SINGLE_QUOTE:
-                type = SQ_WORD;
-                break;
+        case NORMAL:
+            type = WORD;
+            break;
+        case DOUBLE_QUOTE:
+            type = DQ_WORD;
+            break;
+        case SINGLE_QUOTE:
+            type = SQ_WORD;
+            break;
         }
         emit_token(&tokens, type, buf, len, &token_buf);
     }

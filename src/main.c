@@ -35,14 +35,14 @@ static char *get_input(void) {
 
 const char *get_token_type(TokenType type) {
     switch (type) {
-        case WORD:
-            return "WORD";
-        case DQ_WORD:
-            return "DQ_WORD";
-        case SQ_WORD:
-            return "SQ_WORD";
-        default:
-            return "UNKNOWN";
+    case WORD:
+        return "WORD";
+    case DQ_WORD:
+        return "DQ_WORD";
+    case SQ_WORD:
+        return "SQ_WORD";
+    default:
+        return "UNKNOWN";
     }
 }
 

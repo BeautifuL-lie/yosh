@@ -26,11 +26,16 @@ static void emit_token(TokenList *tokens,
     size_t i = tokens->count;
 
     if (i >= *token_buf) {
-        Token *tmp = realloc(tokens->list, sizeof(*(tokens->list)) * (*token_buf) * 2);
+        size_t token_size = sizeof(*tokens->list);
+        size_t current_available_buf = *token_buf;
+        size_t next_size = (token_size * current_available_buf) * 2;
+
+        Token *tmp = realloc(tokens->list, next_size);
         if (tmp == NULL) {
             perror("memory allocation");
             return;
         }
+
         tokens->list = tmp;
         *token_buf *= 2;
         tmp = NULL;

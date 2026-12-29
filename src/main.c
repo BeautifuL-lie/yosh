@@ -73,7 +73,11 @@ int main(void) {
         DEBUG_LOG("[DEBUG] input is %s\n", buf);
         #endif
 
-        TokenList tokens = tokenize(buf);
+        TokenList tokens = {0};
+        if (tokenize(&tokens, buf) == -1) {
+            perror("tokenizer");
+            continue;       
+        }
         free(buf);
         buf = NULL;
 

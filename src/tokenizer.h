@@ -2,4 +2,4 @@
 
 #include "type.h"
 
-TokenList tokenize(char *str);
+int tokenize(TokenList *tokens, char *str);

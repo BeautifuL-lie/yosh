@@ -17,7 +17,7 @@ typedef enum {
     SINGLE_QUOTE
 } TokenizerState;
 
-static void emit_token(TokenList *tokens,
+static int emit_token(TokenList *tokens,
                 TokenType type,
                 char *buf,
                 size_t len,
@@ -32,8 +32,7 @@ static void emit_token(TokenList *tokens,
 
         Token *tmp = realloc(tokens->list, next_size);
         if (tmp == NULL) {
-            perror("memory allocation");
-            return;
+            return -1;
         }
 
         tokens->list = tmp;
@@ -45,23 +44,22 @@ static void emit_token(TokenList *tokens,
     tokens->list[i].lexeme = malloc(len + 1);
 
     if (tokens->list[i].lexeme == NULL) {
-        memcpy(tokens->list[i].lexeme, "\0", 1);
-        perror("memory allocation");
-    } else {
-        memcpy(tokens->list[i].lexeme, buf, len);
-        tokens->list[i].lexeme[len] = '\0';    
+        return -1;
     }
+
+    memcpy(tokens->list[i].lexeme, buf, len);
+    tokens->list[i].lexeme[len] = '\0';    
     tokens->count++;
+    return 0;
 }
 
-TokenList tokenize(char *str) {
-    TokenList tokens = {0};
-    
+int tokenize(TokenList *tokens, char *str) {
     if (str[0] == '\0') {
-        return tokens;
+        return -1;
     }
 
-    tokens.list = malloc(sizeof(*(tokens.list)) * TOKEN_BUFFER_SIZE);
+    tokens->list = malloc(sizeof(*tokens->list) * TOKEN_BUFFER_SIZE);
+    if (tokens->list == NULL) return -1;
     size_t token_buf = TOKEN_BUFFER_SIZE;
 
     TokenizerState state = NORMAL;
@@ -76,13 +74,13 @@ TokenList tokenize(char *str) {
         if (isspace(c)) {
             if (state == NORMAL) {
                 if (isRunning) {
-                    emit_token(&tokens, WORD, buf, len, &token_buf);
+                    if(emit_token(tokens, WORD, buf, len, &token_buf) == -1) return -1;
                     len = 0;
                     isRunning = false;
                 }
             } else if (state == DOUBLE_QUOTE) {
                 if (!isRunning) {
-                    emit_token(&tokens, DQ_WORD, buf, len, &token_buf);
+                    if(emit_token(tokens, WORD, buf, len, &token_buf) == -1) return -1;
                     len = 0;
                 }
                 state = NORMAL;
@@ -90,7 +88,7 @@ TokenList tokenize(char *str) {
         } else if (c == '"') {
             if (state == DOUBLE_QUOTE && len == 0) {
                 buf[0] = '\0';
-                emit_token(&tokens, DQ_WORD, buf, len, &token_buf);
+                if(emit_token(tokens, WORD, buf, len, &token_buf) == -1) return -1;
             }
 
             state = DOUBLE_QUOTE;
@@ -119,8 +117,8 @@ TokenList tokenize(char *str) {
             type = SQ_WORD;
             break;
         }
-        emit_token(&tokens, type, buf, len, &token_buf);
+        if(emit_token(tokens, type, buf, len, &token_buf) == -1) return -1;
     }
     
-    return tokens;    
+    return 0;    
 } 

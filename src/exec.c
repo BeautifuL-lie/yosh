@@ -10,16 +10,26 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-static void check_builtin(TokenList *tokens, char *argv[]) {
+static int check_builtin(TokenList *tokens, char *argv[]) {
     char *cmd = argv[0];
+    size_t count = tokens->count;
     if (strcmp("exit", cmd) == 0) {
-        size_t count = tokens->count;
         for (size_t i = 0; i < count; i++) {
             free(tokens->list[i].lexeme);
         }
         free(tokens->list);
         exit(0);
-    }
+    } else if(strcmp("cd", cmd) == 0) {
+        if (count < 2) {
+            fprintf(stderr, "cd: needs argument as a path!\n");
+        } else {
+            if (chdir(argv[1]) == -1) {
+                perror("cd");
+            }
+        }
+        return 0;
+    } 
+    return 1;
 }
 
 int run(TokenList *tokens) {
@@ -35,7 +45,7 @@ int run(TokenList *tokens) {
     }
     argv[count] = NULL;
 
-    check_builtin(tokens, argv);
+    if (check_builtin(tokens, argv) == 0) return 0;
 
     pid_t pid = fork();
     if (pid == -1) return -1;

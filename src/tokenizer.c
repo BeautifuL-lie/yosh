@@ -42,7 +42,7 @@ static void emit_token(TokenList *tokens,
     }
     
     tokens->list[i].type = type;
-    tokens->list[i].lexeme = malloc(len);
+    tokens->list[i].lexeme = malloc(len + 1);
 
     if (tokens->list[i].lexeme == NULL) {
         memcpy(tokens->list[i].lexeme, "\0", 1);

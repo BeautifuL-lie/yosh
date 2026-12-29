@@ -10,9 +10,14 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-static void check_builtin(char *argv[]) {
+static void check_builtin(TokenList *tokens, char *argv[]) {
     char *cmd = argv[0];
     if (strcmp("exit", cmd) == 0) {
+        size_t count = tokens->count;
+        for (size_t i = 0; i < count; i++) {
+            free(tokens->list[i].lexeme);
+        }
+        free(tokens->list);
         exit(0);
     }
 }
@@ -30,7 +35,7 @@ int run(TokenList *tokens) {
     }
     argv[count] = NULL;
 
-    check_builtin(argv);
+    check_builtin(tokens, argv);
 
     pid_t pid = fork();
     if (pid == -1) return -1;

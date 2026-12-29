@@ -103,9 +103,9 @@ int main(void) {
             perror("yosh");
         }
 
-        for (size_t i = 0; i < count; i++) {{
+        for (size_t i = 0; i < count; i++) {
             free(tokens.list[i].lexeme);
-        }}
+        }
         free(tokens.list);
     }
 

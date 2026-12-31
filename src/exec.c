@@ -1,6 +1,7 @@
 #include "exec.h"
 
 #include "type.h"
+#include "utils.h"
 
 #include <errno.h>
 #include <stdio.h>
@@ -40,10 +41,7 @@ int run(TokenList *tokens) {
         return 0;
     }
 
-    for (size_t i = 0; i < count; i++) {
-        argv[i] = tokens->list[i].lexeme;
-    }
-    argv[count] = NULL;
+    tokens_to_argv(argv, tokens);
 
     if (check_builtin(tokens, argv) == 0) return 0;
 

@@ -2,6 +2,7 @@
 
 #include "type.h"
 #include "utils.h"
+#include "builtins/cmd.h"
 
 #include <errno.h>
 #include <stdio.h>
@@ -11,39 +12,34 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-static int check_builtin(TokenList *tokens, char *argv[]) {
-    char *cmd = argv[0];
+static int check_builtin(TokenList *tokens) {
     size_t count = tokens->count;
-    if (strcmp("exit", cmd) == 0) {
-        for (size_t i = 0; i < count; i++) {
-            free(tokens->list[i].lexeme);
-        }
-        free(tokens->list);
-        exit(0);
-    } else if(strcmp("cd", cmd) == 0) {
-        if (count < 2) {
-            fprintf(stderr, "cd: needs argument as a path!\n");
-        } else {
-            if (chdir(argv[1]) == -1) {
-                perror("cd");
-            }
-        }
+    char *argv[count + 1]; 
+    tokens_to_argv(argv, tokens);
+    
+    if (strcmp("exit", argv[0]) == 0) {
+        cmd_exit(tokens);
         return 0;
-    } 
+    }
+
+    if (strcmp("cd", argv[0]) == 0) {
+        cmd_cd(tokens);
+        return 0;
+    }
+
     return 1;
 }
 
 int run(TokenList *tokens) {
-    char *argv[1024];
     size_t count = tokens->count;
+    char *argv[count + 1];
 
     if (count == 0) {
         return 0;
     }
 
+    if (check_builtin(tokens) == 0) return 0;
     tokens_to_argv(argv, tokens);
-
-    if (check_builtin(tokens, argv) == 0) return 0;
 
     pid_t pid = fork();
     if (pid == -1) return -1;

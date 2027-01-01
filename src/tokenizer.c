@@ -55,7 +55,7 @@ static int emit_token(TokenList *tokens,
 
 int tokenize(TokenList *tokens, char *str) {
     if (str[0] == '\0') {
-        return -1;
+        return 0;
     }
 
     tokens->list = malloc(sizeof(*tokens->list) * TOKEN_BUFFER_SIZE);

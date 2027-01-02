@@ -1,5 +1,5 @@
 CC ?= cc
-CFLAGS ?= -Wall -Wextra -std=c17
+CFLAGS ?= -Wall -Wextra -Wpedantic -std=c17
 CPPFLAGS += -I src
 LDFLAGS ?=
 LDLIBS ?=
